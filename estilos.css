@@ -1,0 +1,402 @@
+/* https://htmlcolorcodes.com/es/ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Variables CSS para colores y tipografías: */
+:root {
+  /* Colores: */
+  --color-negro: #3a4a3a;
+  --color-fondo-letras: #9bb89b;
+  /* verde salvia claro */
+  --color-verde-oscuro: #7a9d7a;
+  --color-verde-claro: #d4e7d4;
+  /* verde muy claro */
+  --color-blanco: #ffffff;
+  --color-acento: #5a7a5a;
+  /* verde medio para contraste */
+  /* Tipografias: */
+  --fuente-titulos: 'Merriweather Sans', sans-serif;
+  --fuente-textos: 'Noto Serif', serif;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.logo img {
+  height: 180px;
+  width: auto;
+}
+
+.logo:hover {
+  transform: scale(1.1);
+}
+
+nav {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 35px;
+  background-color: var(--color-fondo-letras);
+  justify-content: center;
+  padding: 10px 0;
+}
+
+/* cada item del menu */
+nav ul li a {
+  text-decoration: none;
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: var(--color-blanco);
+  position: relative;
+  transition: color 0.3s ease;
+  font-weight: 500;
+}
+
+/* linea al pasar el mouse */
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 0;
+  height: 2px;
+  background-color: #8b0000;
+  transition: width 0.3s ease;
+}
+
+/* color cambia al pasar el mouse encima*/
+nav ul li a:hover {
+  color: var(--color-negro);
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 10px;
+  padding-top: 50px;
+}
+
+/* Titulos: */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--fuente-titulos);
+  color: var(--color-negro);
+}
+
+/* Textos:*/
+body {
+  font-family: var(--fuente-textos);
+  color: var(--color-negro);
+  line-height: 1.8;
+  background-color: var(--color-blanco);
+}
+
+
+/* Carrusel:*/
+.carrusel {
+  padding: 1px 20px;
+  text-align: center;
+}
+
+.carrusel h3 {
+  font-size: 2.5;
+  margin-bottom: 0.1px;
+  color: var(--color-negro);
+}
+
+.contenedor-carrusel {
+  width: 95%;
+  max-width: 1400px;
+  margin: 0 auto;
+  overflow: hidden;
+  background-color: var(--color-blanco);
+  border-radius: 15px;
+  padding: 20px;
+  position: relative;
+}
+
+.pista-carrusel {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.slide-carrusel {
+  min-width: 100%;
+  position: relative;
+  padding: 0px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.slide-carrusel.activo {
+  opacity: 1;
+}
+
+/* imagen del carrusel */
+.slide-carrusel img {
+  width: 100%;
+  max-width: 100;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+  border-radius: 0px;
+}
+
+/* Ver mas y titulo encima de imagen */
+.slide-informacion {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(90deg,
+      /* cambio a 90deg para que vaya de izquierda a derecha */
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0) 40%,
+      rgba(0, 0, 0, 0.7) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 30px;
+  padding-right: 60px;
+  text-align: right;
+}
+
+/* solo edita el titulo de la imagen (h4) */
+.slide-informacion h4 {
+  font-family: var(--fuente-titulos);
+  font-size: 26px;
+  letter-spacing: 2px;
+  color: var(--color-blanco);
+  margin-bottom: 12px;
+}
+
+/* edita el boton "ver Mas" */
+.slide-ver-mas {
+  text-decoration: none;
+  font-family: var(--fuente-textos);
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--color-blanco);
+  padding: 8px 22px;
+  border: 1px solid var(--color-blanco);
+  transition: all 0.3s ease;
+}
+
+.slide-ver-mas:hover {
+  background-color: var(--color-blanco);
+  color: var(--color-negro);
+}
+
+.slide-carrusel h4 {
+  margin-bottom: 10px;
+}
+
+.boton-carrusel {
+  position: absolute;
+  border: none;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: transparent;
+  color: var(--color-blanco);
+  font-size: 2.5rem;
+  padding: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.boton-carrusel:hover {
+  color: var(--color-verde-oscuro);
+  transform: translateY(-50%) scale(1.2);
+}
+
+.boton-carrusel.anterior {
+  left: 20px;
+}
+
+.boton-carrusel.siguiente {
+  right: 20px;
+}
+
+/* Aqui editamos el grid de 4 imagenes, debajo del carrusel: */
+.grid-categorias {
+  display: flex;
+  padding: 2px;
+  text-align: center;
+  flex-direction: row;
+  gap: 20px;
+  /* espacio entre imágenes */
+  width: 95%;
+  max-width: 1400px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+
+.categoria-item {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  height: 300px;
+}
+
+.categoria-item:hover img {
+  transform: scale(1.04);
+}
+
+.categoria-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease-out;
+}
+
+.categoria-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg,
+      rgba(0, 0, 0, 0.9) 0%,
+      /* más negro abajo */
+      rgba(0, 0, 0, 0.65) 20%,
+      rgba(0, 0, 0, 0.35) 40%,
+      rgba(0, 0, 0, 0) 60%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: all 0.3s ease-out;
+  padding: 20px;
+  pointer-events: none;
+}
+
+.categoria-item:hover .categoria-overlay {
+  background: linear-gradient(0deg,
+      rgba(0, 0, 0, 0.95) 0%,
+      /* aún más negro en hover */
+      rgba(0, 0, 0, 0.7) 20%,
+      rgba(0, 0, 0, 0.4) 40%,
+      rgba(0, 0, 0, 0) 60%);
+}
+
+.categoria-titulo {
+  color: var(--color-blanco);
+  font-size: 24px;
+  letter-spacing: 2px;
+  margin-bottom: 2px;
+  /* espacio desde el borde inferior */
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* -----------------Footer------------------ */
+footer {
+  background-color: var(--color-fondo-letras);
+  color: var(--color-blanco);
+  padding: 50px 20px 20px 20px;
+  margin-top: 60px;
+}
+
+.footer-contenido {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-bottom: 30px;
+}
+
+.footer-seccion h4 {
+  color: var(--color-blanco);
+  font-size: 20px;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+
+.footer-seccion p {
+  color: var(--color-verde-claro);
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+.footer-seccion ul {
+  list-style: none;
+}
+
+.footer-seccion ul li {
+  margin-bottom: 10px;
+}
+
+.footer-seccion ul li a {
+  color: var(--color-verde-claro);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-seccion ul li a:hover {
+  color: var(--color-blanco);
+}
+
+.redes-sociales {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.redes-sociales a {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  background-color: var(--color-verde-oscuro);
+  color: var(--color-blanco);
+  text-align: center;
+  line-height: 40px;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.redes-sociales a:hover {
+  background-color: var(--color-blanco);
+  color: var(--color-verde-oscuro);
+  transform: translateY(-3px);
+}
+
+.footer-copyright {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid var(--color-verde-oscuro);
+  margin-top: 20px;
+}
+
+.footer-copyright p {
+  color: var(--color-verde-claro);
+  font-size: 14px;
+}

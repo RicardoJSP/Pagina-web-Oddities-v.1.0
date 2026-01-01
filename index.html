@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oddities Concepción</title>
+  <!-- Google fonts:-->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <!-- Importamos el css:-->
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+  <!-- Aqui tenemos el logo y una lista con el menu -->
+  <header>
+    <a href="index.html" class="logo">
+      <img src="img/logo.png" alt="Oddities Concepción">
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="#tienda">Tienda</a></li>
+        <li><a href="#aboutus">Sobre nosotros</a></li>
+        <li><a href="#contacto">Contáctanos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Primera seccion del index; un carrusel: -->
+  <section class="carrusel">
+    <h3></h3>
+    <div class="contenedor-carrusel">
+      <button class="boton-carrusel anterior">◀</button>
+      <div class="pista-carrusel">
+
+        <div class="slide-carrusel activo">
+          <img src="img/carrucel1.jpeg" alt="Producto 1">
+          <div class="slide-informacion">
+            <h4>Producto 1</h4>
+            <a href="#tienda" class="slide-ver-mas">Ver más</a>
+          </div>
+        </div>
+
+        <div class="slide-carrusel">
+          <img src="img/carrucel2.jpeg" alt="Producto 2">
+          <div class="slide-informacion">
+            <h4>Producto 2</h4>
+            <a href="#tienda" class="slide-ver-mas">Ver más</a>
+          </div>
+        </div>
+
+        <div class="slide-carrusel">
+          <img src="img/carrucel3.jpeg" alt="Producto 3">
+          <div class="slide-informacion">
+            <h4>Producto 3</h4>
+            <a href="#tienda" class="slide-ver-mas">Ver más</a>
+          </div>
+        </div>
+      </div>
+      <button class="boton-carrusel siguiente">▶</button>
+    </div>
+  </section>
+
+  <!-- Segunda sección de la pagina; un grid de 4 imagenes: -->
+  <section class="grid-categorias">
+    <a href="#cuadros" class="categoria-item">
+      <img src="img/galeria1.png" alt="Cuadros">
+      <div class="categoria-overlay">
+        <h3 class="categoria-titulo">Cuadros</h3>
+      </div>
+    </a>
+
+    <a href="#cupulas" class="categoria-item">
+      <img src="img/galeria2.png" alt="Cupulas">
+      <div class="categoria-overlay">
+        <h3 class="categoria-titulo">Cupulas</h3>
+      </div>
+    </a>
+
+    <a href="#curiosidades" class="categoria-item">
+      <img src="img/galeria3.png" alt="Curiosidades">
+      <div class="categoria-overlay">
+        <h3 class="categoria-titulo">Curiosidades</h3>
+      </div>
+    </a>
+
+    <a href="#joyeria" class="categoria-item">
+      <img src="img/galeria4.png" alt="Joyeria">
+      <div class="categoria-overlay">
+        <h3 class="categoria-titulo">Joyeria</h3>
+      </div>
+    </a>
+  </section>
+  
+<!-- Footer de la pagina: -->
+  <footer>
+    <div class="footer-contenido">
+      <div class="footer-seccion">
+        <h4>Oddities Concepción</h4>
+        <p>Curiosidades únicas y objetos extraordinarios para coleccionistas y amantes de lo inusual.</p>
+      </div>
+
+      <div class="footer-seccion">
+        <h4>Enlaces</h4>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#tienda">Tienda</a></li>
+          <li><a href="#aboutus">Sobre nosotros</a></li>
+          <li><a href="#contacto">Contáctanos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-seccion">
+        <h4>Contacto</h4>
+        <p>Concepción, Biobío, Chile</p>
+        <p>oddities@gmail.com</p>
+        <p>+56 9 XXXX XXXX</p>
+      </div>
+
+      <div class="footer-seccion">
+        <h4>Síguenos</h4>
+        <div class="redes-sociales">
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Twitter">TW</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-copyright">
+      <p>&copy; 2025 Oddities Concepción. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Script del carrusel: -->
+  <script src="script.js"></script>
+</body>
+
+</html>
